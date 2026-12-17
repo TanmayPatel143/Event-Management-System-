@@ -1,0 +1,136 @@
+{% extends "admin/index2.html" %}
+{% load static %}
+{% block body %}
+
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="page-header">
+      <h3 class="page-title"> Baby Shower Data </h3>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">View Baby Shower</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">Edit Baby Shower Data</h4>
+          <p class="card-description"> Basic form elements </p>
+
+          <form method="post" action='/updatebabyshower/{{babyshower.bid}}' enctype="multipart/form-data" class="forms-sample">
+            {% csrf_token %}
+
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" name="bname" value="{{babyshower.bname}}" class="form-control" placeholder="Name">
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="number" name="bphone" value="{{babyshower.bphone}}" class="form-control" placeholder="Phone">
+            </div>
+
+            <div class="form-group">
+              <label>Number of Guest</label>
+              <input type="number" name="bguest" value="{{babyshower.bguest}}" class="form-control" placeholder="Number of Guests">
+            </div>
+
+            <div class="form-group">
+              <label>Status</label>
+              <select name="bstatus" class="form-control">
+                <option value="process" {% if babyshower.bstatus == "process" %}selected{% endif %}>process</option>
+                <option value="In process" {% if babyshower.bstatus == "In process" %}selected{% endif %}>In process</option>
+                <option value="Done" {% if babyshower.bstatus == "Done" %}selected{% endif %}>Done</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Event Date</label>
+              <input type="date" name="bdate" value="{{babyshower.bdate|date:'Y-m-d'}}" class="form-control" min="{{ today_date }}" max="{{ max_date }}" required>
+            </div>
+
+            <div class="form-group">
+              <label>Event Photo</label>
+              {% if babyshower.bphoto %}
+                <p>Current photo:</p>
+                <img src="{{ babyshower.bphoto.url }}" alt="Event Photo" width="200" style="margin-bottom:10px;">
+              {% endif %}
+              <input type="file" name="bphoto" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label>Required</label>
+              <select name="brequired" id="brequired" class="form-control" onchange="updatePrice()">
+                <option value="With Catering" {% if babyshower.brequired == "With Catering" %}selected{% endif %}>With Catering</option>
+                <option value="Without Catering" {% if babyshower.brequired == "Without Catering" %}selected{% endif %}>Without Catering</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Amount</label>
+              <input type="number" name="bamount" value="{{babyshower.bamount}}" class="form-control" id="bamount" placeholder="Amount" readonly>
+            </div>
+
+            <div class="form-group">
+              <label>Final Amount</label>
+              <input type="number" name="bfamount" value="{{babyshower.bfamount}}" class="form-control" id="bfamount" placeholder="Final Amount">
+            </div>
+
+            <div class="form-group">
+              <label>Country</label>
+              <select name="bcountry" class="form-control">
+                <option value="Gujarat" {% if babyshower.bcountry == "Gujarat" %}selected{% endif %}>Gujarat</option>
+                <option value="Maharastra" {% if babyshower.bcountry == "Maharastra" %}selected{% endif %}>Maharastra</option>
+                <option value="UP" {% if babyshower.bcountry == "UP" %}selected{% endif %}>UP</option>
+                <option value="MP" {% if babyshower.bcountry == "MP" %}selected{% endif %}>MP</option>
+                <option value="Delhi" {% if babyshower.bcountry == "Delhi" %}selected{% endif %}>Delhi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>City</label>
+              <select name="bcity" id="bcity" class="form-control" onchange="updatePrice()">
+                <option value="Ahmedabad" {% if babyshower.bcity == "Ahmedabad" %}selected{% endif %}>Ahmedabad</option>
+                <option value="Mumbai" {% if babyshower.bcity == "Mumbai" %}selected{% endif %}>Mumbai</option>
+                <option value="Pune" {% if babyshower.bcity == "Pune" %}selected{% endif %}>Pune</option>
+                <option value="Matharan" {% if babyshower.bcity == "Matharan" %}selected{% endif %}>Matharan</option>
+                <option value="Delhi" {% if babyshower.bcity == "Delhi" %}selected{% endif %}>Delhi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" name="baddress" value="{{babyshower.baddress}}" class="form-control" placeholder="Address">
+            </div>
+
+            <div class="form-group">
+              <label>Event Name</label>
+              <input type="text" name="beventname" value="{{babyshower.beventname}}" class="form-control" placeholder="Event Name">
+            </div>
+
+            <script>
+              function updatePrice() {
+                const city = document.getElementById("bcity").value;
+                const catering = document.getElementById("brequired").value;
+                let price = 0;
+                if (city === "Mumbai") price = catering === "With Catering" ? 150000 : 100000;
+                else if (city === "Pune") price = catering === "With Catering" ? 120000 : 90000;
+                else if (city === "Delhi") price = catering === "With Catering" ? 140000 : 95000;
+                else if (city === "Ahmedabad") price = catering === "With Catering" ? 130000 : 85000;
+                else if (city === "Matharan") price = catering === "With Catering" ? 125000 : 80000;
+                document.getElementById("bamount").value = price;
+              }
+            </script>
+
+            <button type="submit" class="btn btn-primary mr-2">Submit</button>
+            <button class="btn btn-dark">Cancel</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

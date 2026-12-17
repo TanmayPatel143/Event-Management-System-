@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Baby Shower Event Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #ccc;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #2a2a2a;
+    }
+    .header p {
+      margin: 4px 0;
+      color: #666;
+    }
+    .logo {
+      width: 80px;
+      margin: 10px auto;
+    }
+    .section-title {
+      font-size: 18px;
+      margin-top: 30px;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      margin-top: 10px;
+      border-collapse: collapse;
+    }
+    td {
+      padding: 6px 10px;
+      vertical-align: top;
+    }
+    .photo {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .photo img {
+      max-width: 300px;
+      height: auto;
+      border: 1px solid #ddd;
+    }
+    .footer {
+      margin-top: 40px;
+      font-size: 12px;
+      color: #999;
+      text-align: center;
+      border-top: 1px solid #ccc;
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="{{ request.build_absolute_uri }}/static/admin/logo.png" class="logo" alt="RS Logo">
+    <h1>RS Event Management</h1>
+    <p>Baby Shower Event Report</p>
+    <p>Date: {{ today_date }}</p>
+  </div>
+
+  <div class="section-title">Client Information</div>
+  <table>
+    <tr><td><strong>Name:</strong></td><td>{{ babyshower.bname }}</td></tr>
+    <tr><td><strong>Phone:</strong></td><td>{{ babyshower.bphone }}</td></tr>
+    <tr><td><strong>Guests:</strong></td><td>{{ babyshower.bguest }}</td></tr>
+    <tr><td><strong>Status:</strong></td><td>{{ babyshower.bstatus }}</td></tr>
+    <tr><td><strong>Date:</strong></td><td>{{ babyshower.bdate }}</td></tr>
+  </table>
+
+  <div class="section-title">Event Details</div>
+  <table>
+    <tr><td><strong>Event Name:</strong></td><td>{{ babyshower.beventname }}</td></tr>
+    <tr><td><strong>Required Services:</strong></td><td>{{ babyshower.brequired }}</td></tr>
+    <tr><td><strong>Address:</strong></td><td>{{ babyshower.baddress }}</td></tr>
+    <tr><td><strong>City:</strong></td><td>{{ babyshower.bcity }}</td></tr>
+    <tr><td><strong>Country:</strong></td><td>{{ babyshower.bcountry }}</td></tr>
+  </table>
+
+  <div class="section-title">Billing</div>
+  <table>
+    <tr><td><strong>Original Amount:</strong></td><td>₹{{ babyshower.bamount }}</td></tr>
+    <tr><td><strong>Final Amount:</strong></td><td>₹{{ babyshower.bfamount }}</td></tr>
+    <tr><td><strong>Discount:</strong></td><td>₹{{ babyshower.bamount|add:"-"|add:babyshower.bfamount }}</td></tr>
+  </table>
+
+  {% if photo_url %}
+  <div class="section-title">Event Photo</div>
+  <div class="photo">
+    <img src="{{ photo_url }}" alt="Event Photo">
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    RS Event • info@rsevent.com • +91-9876543210
+  </div>
+
+</body>
+</html>

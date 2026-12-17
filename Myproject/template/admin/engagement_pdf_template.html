@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            padding: 30px;
+            border: 4px double #ccc;
+            background: #fdfdfd;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #333;
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-size: 36px;
+            font-weight: bold;
+            color: #d63384;
+        }
+        .contact {
+            font-size: 14px;
+            color: #444;
+        }
+        .section-title {
+            font-size: 22px;
+            margin-top: 20px;
+            border-bottom: 1px solid #999;
+            color: #2c3e50;
+        }
+        .event-details {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        .image-section {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .image-section img {
+            width: 300px;
+            border: 2px solid #888;
+            padding: 5px;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">RS EVENTS</div>
+        <div class="contact">
+            Address: 123 Event Street, Cityname, India<br>
+            Phone: +91-9876543210 | Email: info@rsevents.com
+        </div>
+    </div>
+
+    <div class="section-title">Engagement Event Details</div>
+    <div class="event-details">
+        <strong>Name:</strong> {{ engagement.enname }}<br>
+        <strong>Phone:</strong> {{ engagement.enphone }}<br>
+        <strong>Guests:</strong> {{ engagement.enguest }}<br>
+        <strong>Required Services:</strong> {{ engagement.enrequired }}<br>
+        <strong>Status:</strong> {{ engagement.enstatus }}<br>
+        <strong>Event Date:</strong> {{ engagement.endate }}<br>
+        <strong>Country:</strong> {{ engagement.encountry }}<br>
+        <strong>City:</strong> {{ engagement.encity }}<br>
+        <strong>Address:</strong> {{ engagement.enaddress }}<br>
+        <strong>Total Amount:</strong> ₹{{ engagement.enamount }}<br>
+        <strong>Final Amount:</strong> ₹{{ engagement.enfamount }}
+    </div>
+
+    {% if photo_path %}
+        <img src="file://{{ photo_path }}" width="300" height="200" alt="Engagement Photo">
+    {% else %}
+        <p>No photo available.</p>
+    {% endif %}
+    
+    <div class="footer">
+        PDF generated on {{ today_date }}
+    </div>
+    
+</body>
+</html>

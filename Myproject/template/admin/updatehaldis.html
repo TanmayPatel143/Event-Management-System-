@@ -1,0 +1,155 @@
+{% extends "admin/index2.html" %}
+{% load static %}
+{% block body %}
+
+
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title"> Haldi Data </h3>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#">View Haldi</a></li>
+                </ol>
+              </nav>
+            </div>
+
+              <div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Edit Haldi Data</h4>
+                    <p class="card-description"> Basic form elements </p>
+
+                    <form method="post" action='/updatehaldi/{{haldi.hid}}' enctype="multipart/form-data" class="forms-sample">
+                      {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputName1">Name</label>
+                        <input type="text" name="hname" value="{{haldi.hname}}" class="form-control" id="exampleInputName1" placeholder="Name">
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="exampleInputEmail3">Phone Number</label>
+                        <input type="number" name="hphone" value="{{haldi.hphone}}" class="form-control" id="exampleInputEmail3" placeholder="Email">
+                      </div>
+                      
+                      <div class="form-group">
+                        <label for="exampleInputPassword4">Number of Guest</label>
+                        <input type="number" name="hguest" value="{{haldi.hguest}}" class="form-control" id="exampleInputPassword4" placeholder="Password">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleSelectGender">Status</label>
+                        <select  name="hstatus" class="form-control" id="exampleSelectGender">
+                          <option value="process">process</option>
+                          <option value="In process">In process</option>
+                          <option value="Done">Done</option>
+                        </select>
+                      </div>
+                      
+                      <div class="form-group">
+                      <label for="hdate">Event Date</label>
+                      <input type="date" name="hdate" value="{{haldi.hdate|date:'Y-m-d' }}" class="form-control" id="eventDate"
+                            min="{{ today_date }}" max="{{ max_date }}" required>
+                      </div>
+
+                      <label for="">Event Photo</label>
+                    <div class="form-group">
+                    {% if haldi.hphoto %}
+                    <p>Current photo:</p>
+                    <img src="{{ haldi.hphoto.url }}" alt="Event Photo" width="200" style="margin-bottom:10px;">
+                    {% endif %}
+                        <br>
+                    <div class="input-group">
+                    <input type="file" name="hphoto" class="form-control" id="inputGroupFile04" aria-describedby="inputGroupFileAddon04" aria-label="Upload">
+                    </div>
+                    </div>
+
+
+                    <br>
+                      <div class="form-group">
+                        <label for="hrequired">Required</label>
+                        <select name="hrequired" id="hrequired" class="form-control" onchange="updatePrice()">
+                            <option value="With Catering" {% if haldi.hrequired == "With Catering" %}selected{% endif %}>With Catering</option>
+                            <option value="Without Catering" {% if haldi.hrequired == "Without Catering" %}selected{% endif %}>Without Catering</option>
+                        </select>
+                        </div>
+
+
+                      <div class="form-group">
+                      <label for="mamount">Amount</label>
+                      <input type="number" name="hamount" value="{{haldi.hamount}}" class="form-control" id="enamount" placeholder="Amount" readonly>
+                    </div>
+
+                      <div class="form-group">
+                      <label for="mfamount">final Amount</label>
+                      <input type="number" name="hfamount" value="{{haldi.hfamount}}" class="form-control" id="enfamount" placeholder="Amount">
+                    </div>
+
+                       <!-- COUNTRY -->
+                    <div class="form-group">
+                    <label for="hcountry">Country</label>
+                    <select name="hcountry" id="hcountry" class="form-control">
+                        <option value="Gujarat" {% if haldi.hcountry == "Gujarat" %}selected{% endif %}>Gujarat</option>
+                        <option value="Maharastra" {% if haldi.hcountry == "Maharastra" %}selected{% endif %}>Maharastra</option>
+                        <option value="UP" {% if haldi.hcountry == "UP" %}selected{% endif %}>UP</option>
+                        <option value="MP" {% if haldi.hcountry == "MP" %}selected{% endif %}>MP</option>
+                        <option value="Delhi" {% if haldi.hcountry == "Delhi" %}selected{% endif %}>Delhi</option>
+                    </select>
+                    </div>
+
+                    <!-- CITY (Fixed name and id) -->
+                    <div class="form-group">
+                    <label for="hcity">City</label>
+                    <select name="hcity" id="hcity" class="form-control" onchange="updatePrice()">
+                        <option value="Ahmedabad" {% if haldi.hcity == "Ahmedabad" %}selected{% endif %}>Ahmedabad</option>
+                        <option value="Mumbai" {% if haldi.hcity == "Mumbai" %}selected{% endif %}>Mumbai</option>
+                        <option value="Pune" {% if haldi.hcity == "Pune" %}selected{% endif %}>Pune</option>
+                        <option value="Matharan" {% if haldi.hcity == "Matharan" %}selected{% endif %}>Matharan</option>
+                        <option value="Delhi" {% if haldi.hcity == "Delhi" %}selected{% endif %}>Delhi</option>
+                    </select>
+                    </div>
+
+
+                       
+                       <div class="form-group">
+                        <label for="exampleInputPassword4">Address</label>
+                        <input type="text" name="haddress" value="{{haldi.haddress}}" class="form-control" id="exampleInputPassword4" placeholder="address" >
+                      </div>
+                       <div class="form-group">
+                        <label for="exampleInputPassword4">Event name</label>
+                        <input type="text" name="heventname" value="{{haldi.heventname}}" class="form-control" id="exampleInputPassword4" placeholder="event name" >
+                      </div>
+
+                      <script>
+                        function updatePrice() {
+                          const city = document.getElementById("mcity").value;
+                          const catering = document.getElementById("hrequired").value;
+
+                          let price = 0;
+
+                          // Custom price logic
+                          if (city === "Mumbai") {
+                            price = catering === "With Catering" ? 150000 : 100000;
+                          } else if (city === "Pune") {
+                            price = catering === "With Catering" ? 120000 : 90000;
+                          } else if (city === "Delhi") {
+                            price = catering === "With Catering" ? 140000 : 95000;
+                          } else if (city === "Ahmedabad") {
+                            price = catering === "With Catering" ? 130000 : 85000;
+                          } else if (city === "Matharan") {
+                            price = catering === "With Catering" ? 125000 : 80000;
+                          }
+
+                          document.getElementById("mamount").value = price;
+                        }
+                        
+                      </script>
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+                  {% endblock body %}

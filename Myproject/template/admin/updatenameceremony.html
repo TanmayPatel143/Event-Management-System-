@@ -1,0 +1,138 @@
+{% extends "admin/index2.html" %}
+{% load static %}
+{% block body %}
+
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="page-header">
+      <h3 class="page-title"> Name Ceremony Data </h3>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">View Name Ceremony</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">Edit Name Ceremony Data</h4>
+          <p class="card-description"> Basic form elements </p>
+
+          <form method="post" action='/updatenameceremony/{{ nameceremony.nid }}' enctype="multipart/form-data" class="forms-sample">
+            {% csrf_token %}
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" name="nname" value="{{ nameceremony.nname }}" class="form-control" placeholder="Name">
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="number" name="nphone" value="{{ nameceremony.nphone }}" class="form-control" placeholder="Phone">
+            </div>
+
+            <div class="form-group">
+              <label>Number of Guests</label>
+              <input type="number" name="nguest" value="{{ nameceremony.nguest }}" class="form-control" placeholder="Number of Guests">
+            </div>
+
+            <div class="form-group">
+              <label>Status</label>
+              <select name="nstatus" class="form-control">
+                <option value="process" {% if nameceremony.nstatus == "process" %}selected{% endif %}>process</option>
+                <option value="In process" {% if nameceremony.nstatus == "In process" %}selected{% endif %}>In process</option>
+                <option value="Done" {% if nameceremony.nstatus == "Done" %}selected{% endif %}>Done</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Event Date</label>
+              <input type="date" name="ndate" value="{{ nameceremony.ndate|date:'Y-m-d' }}" class="form-control" min="{{ today_date }}" max="{{ max_date }}" required>
+            </div>
+
+            <label>Event Photo</label>
+            <div class="form-group">
+              {% if nameceremony.nphoto %}
+              <p>Current photo:</p>
+              <img src="{{ nameceremony.nphoto.url }}" alt="Event Photo" width="200" style="margin-bottom:10px;">
+              {% endif %}
+              <br>
+              <div class="input-group">
+                <input type="file" name="nphoto" class="form-control" aria-label="Upload">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Required</label>
+              <select name="nrequired" id="nrequired" class="form-control" onchange="updatePrice()">
+                <option value="With Catering" {% if nameceremony.nrequired == "With Catering" %}selected{% endif %}>With Catering</option>
+                <option value="Without Catering" {% if nameceremony.nrequired == "Without Catering" %}selected{% endif %}>Without Catering</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Amount</label>
+              <input type="number" name="namount" value="{{ nameceremony.namount }}" class="form-control" id="namount" placeholder="Amount" readonly>
+            </div>
+
+            <div class="form-group">
+              <label>Final Amount</label>
+              <input type="number" name="nfamount" value="{{ nameceremony.nfamount }}" class="form-control" id="nfamount" placeholder="Final Amount">
+            </div>
+
+            <div class="form-group">
+              <label>Country</label>
+              <select name="ncountry" class="form-control">
+                <option value="Gujarat" {% if nameceremony.ncountry == "Gujarat" %}selected{% endif %}>Gujarat</option>
+                <option value="Maharastra" {% if nameceremony.ncountry == "Maharastra" %}selected{% endif %}>Maharastra</option>
+                <option value="UP" {% if nameceremony.ncountry == "UP" %}selected{% endif %}>UP</option>
+                <option value="MP" {% if nameceremony.ncountry == "MP" %}selected{% endif %}>MP</option>
+                <option value="Delhi" {% if nameceremony.ncountry == "Delhi" %}selected{% endif %}>Delhi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>City</label>
+              <select name="ncity" id="ncity" class="form-control" onchange="updatePrice()">
+                <option value="Ahmedabad" {% if nameceremony.ncity == "Ahmedabad" %}selected{% endif %}>Ahmedabad</option>
+                <option value="Mumbai" {% if nameceremony.ncity == "Mumbai" %}selected{% endif %}>Mumbai</option>
+                <option value="Pune" {% if nameceremony.ncity == "Pune" %}selected{% endif %}>Pune</option>
+                <option value="Matharan" {% if nameceremony.ncity == "Matharan" %}selected{% endif %}>Matharan</option>
+                <option value="Delhi" {% if nameceremony.ncity == "Delhi" %}selected{% endif %}>Delhi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" name="naddress" value="{{ nameceremony.naddress }}" class="form-control" placeholder="Address">
+            </div>
+
+            <div class="form-group">
+              <label>Event Name</label>
+              <input type="text" name="neventname" value="{{ nameceremony.neventname }}" class="form-control" placeholder="Event Name">
+            </div>
+
+            <script>
+              function updatePrice() {
+                const city = document.getElementById("ncity").value;
+                const catering = document.getElementById("nrequired").value;
+                let price = 0;
+                if (city === "Mumbai") price = catering === "With Catering" ? 150000 : 100000;
+                else if (city === "Pune") price = catering === "With Catering" ? 120000 : 90000;
+                else if (city === "Delhi") price = catering === "With Catering" ? 140000 : 95000;
+                else if (city === "Ahmedabad") price = catering === "With Catering" ? 130000 : 85000;
+                else if (city === "Matharan") price = catering === "With Catering" ? 125000 : 80000;
+                document.getElementById("namount").value = price;
+              }
+            </script>
+
+            <button type="submit" class="btn btn-primary mr-2">Submit</button>
+            <button class="btn btn-dark">Cancel</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

@@ -1,0 +1,94 @@
+{% extends "admin/index2.html" %}
+{% load static %}
+{% block body %}
+
+
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title"> Enquiry Data </h3>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="/Enquiry/">View Enquirys</a></li>
+                </ol>
+              </nav>
+            </div>
+
+              <div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add Enquiry Data</h4>
+                    <p class="card-description"> Basic form elements </p>
+                    <form class="forms-sample" action='/addEnquiry/' method='Post' name="sentMessage" id="contactForm" novalidate="novalidate">
+                      {% csrf_token %}
+                      <div class="form-group">
+                        <label for="exampleInputName1">Name</label>
+                        <input type="text" name='ename' class="form-control" id="exampleInputName1" placeholder="Name">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputEmail3">Email address</label>
+                        <input type="email" name='eemail' class="form-control" id="exampleInputEmail3" placeholder="Email">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleInputPassword4">Number</label>
+                        <input type="number" name="ephone" class="form-control" id="exampleInputPassword4" placeholder="Password">
+                      </div>
+                      <div class="form-group">
+                        <label for="exampleSelectGender">Enquiry type</label>
+                        <select name="event_type" class="form-control" id="exampleSelectGender">
+                          <option value="Engagement Event">Engagement Event</option>
+                          <option value="Haldi Event">Haldi Event</option>
+                          <option value="Mehndi Event">Mehndi Event</option>
+                          <option value="Marriage Event">Marriage Event</option>
+                          <option value="Reception Event">Reception Event</option>
+                          <option value="Anniversary Event">Anniversary Event</option>
+                          <option value="Birthday party Event">Birthday party Event</option>
+                          <option value="Name ceremony Event">Name ceremony Event</option>
+                          <option value="Baby shower Event">Baby shower Event</option>
+                        </select>
+                      </div>
+
+                      <div class="form-group">
+                      <label for="eventDate">Event Date</label>
+                      <input type="date" name="event_date" class="form-control" id="eventDate"
+                            min="{{ today_date }}" max="{{ max_date }}" required>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputCity1">Number of Guest</label>
+                        <input type="number" name="number_of_guests" class="form-control" id="exampleInputCity1" placeholder="Location">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="exampleInputCity1">Budget</label>
+                        <input type="number" name="budget" class="form-control" id="exampleInputCity1" placeholder="Location">
+                      </div>
+
+
+                      <div class="form-group">
+                        <label for="exampleTextarea1">Message</label>
+                        <textarea class="form-control" name="message" id="exampleTextarea1" rows="4"></textarea>
+                      </div>
+
+                       <div class="form-group">
+                        <label for="exampleSelectGender">Status</label>
+                        <select name="status" class="form-control" id="exampleSelectGender">
+                          <option value="Pending">Pending</option>
+                          <option value="Close">Close</option>
+                          <option value="In process">In process</option>  
+                        </select>
+                      </div>
+
+                      <div class="form-group">
+                      <label for="enquiry_date">Enquiry Date</label>
+                      <input type="hidden" name="enquiry_date" class="form-control" id="enquiry_date" value="{{ today_date }}">
+                      </div>
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+                  {% endblock body %}

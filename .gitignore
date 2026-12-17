@@ -26,3 +26,6 @@ node_modules/
 
 # Logs
 *.log
+# Django local database and user uploads
+*.sqlite3
+media/

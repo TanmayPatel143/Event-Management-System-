@@ -1,0 +1,135 @@
+{% extends "admin/index2.html" %}
+{% load static %}
+{% block body %}
+
+<div class="main-panel">
+  <div class="content-wrapper">
+    <div class="page-header">
+      <h3 class="page-title"> Reception Data </h3>
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">View Reception</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="col-12 grid-margin stretch-card">
+      <div class="card">
+        <div class="card-body">
+          <h4 class="card-title">Edit Reception Data</h4>
+          <p class="card-description"> Basic form elements </p>
+
+          <form method="post" action='/updatereception/{{reception.rid}}' enctype="multipart/form-data" class="forms-sample">
+            {% csrf_token %}
+            <div class="form-group">
+              <label for="exampleInputName1">Name</label>
+              <input type="text" name="rname" value="{{reception.rname}}" class="form-control" id="exampleInputName1" placeholder="Name">
+            </div>
+
+            <div class="form-group">
+              <label for="exampleInputEmail3">Phone Number</label>
+              <input type="number" name="rphone" value="{{reception.rphone}}" class="form-control" id="exampleInputEmail3" placeholder="Phone">
+            </div>
+
+            <div class="form-group">
+              <label for="exampleInputPassword4">Number of Guest</label>
+              <input type="number" name="rguest" value="{{reception.rguest}}" class="form-control" placeholder="Number of Guests">
+            </div>
+
+            <div class="form-group">
+              <label for="exampleSelectGender">Status</label>
+              <select name="rstatus" class="form-control">
+                <option value="process" {% if reception.rstatus == "process" %}selected{% endif %}>process</option>
+                <option value="In process" {% if reception.rstatus == "In process" %}selected{% endif %}>In process</option>
+                <option value="Done" {% if reception.rstatus == "Done" %}selected{% endif %}>Done</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="rdate">Event Date</label>
+              <input type="date" name="rdate" value="{{reception.rdate|date:'Y-m-d'}}" class="form-control" min="{{ today_date }}" max="{{ max_date }}" required>
+            </div>
+
+            <div class="form-group">
+              <label>Event Photo</label>
+              {% if reception.rphoto %}
+                <p>Current photo:</p>
+                <img src="{{ reception.rphoto.url }}" alt="Event Photo" width="200" style="margin-bottom:10px;">
+              {% endif %}
+              <input type="file" name="rphoto" class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label for="rrequired">Required</label>
+              <select name="rrequired" id="rrequired" class="form-control" onchange="updatePrice()">
+                <option value="With Catering" {% if reception.rrequired == "With Catering" %}selected{% endif %}>With Catering</option>
+                <option value="Without Catering" {% if reception.rrequired == "Without Catering" %}selected{% endif %}>Without Catering</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ramount">Amount</label>
+              <input type="number" name="ramount" value="{{reception.ramount}}" class="form-control" id="ramount" placeholder="Amount" readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="rfamount">Final Amount</label>
+              <input type="number" name="rfamount" value="{{reception.rfamount}}" class="form-control" id="rfamount" placeholder="Final Amount">
+            </div>
+
+            <div class="form-group">
+              <label for="rcountry">Country</label>
+              <select name="rcountry" class="form-control">
+                <option value="Gujarat" {% if reception.rcountry == "Gujarat" %}selected{% endif %}>Gujarat</option>
+                <option value="Maharastra" {% if reception.rcountry == "Maharastra" %}selected{% endif %}>Maharastra</option>
+                <option value="UP" {% if reception.rcountry == "UP" %}selected{% endif %}>UP</option>
+                <option value="MP" {% if reception.rcountry == "MP" %}selected{% endif %}>MP</option>
+                <option value="Delhi" {% if reception.rcountry == "Delhi" %}selected{% endif %}>Delhi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="rcity">City</label>
+              <select name="rcity" id="rcity" class="form-control" onchange="updatePrice()">
+                <option value="Ahmedabad" {% if reception.rcity == "Ahmedabad" %}selected{% endif %}>Ahmedabad</option>
+                <option value="Mumbai" {% if reception.rcity == "Mumbai" %}selected{% endif %}>Mumbai</option>
+                <option value="Pune" {% if reception.rcity == "Pune" %}selected{% endif %}>Pune</option>
+                <option value="Matharan" {% if reception.rcity == "Matharan" %}selected{% endif %}>Matharan</option>
+                <option value="Delhi" {% if reception.rcity == "Delhi" %}selected{% endif %}>Delhi</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" name="raddress" value="{{reception.raddress}}" class="form-control" placeholder="Address">
+            </div>
+
+            <div class="form-group">
+              <label>Event Name</label>
+              <input type="text" name="reventname" value="{{reception.reventname}}" class="form-control" placeholder="Event Name">
+            </div>
+
+            <script>
+              function updatePrice() {
+                const city = document.getElementById("rcity").value;
+                const catering = document.getElementById("rrequired").value;
+                let price = 0;
+                if (city === "Mumbai") price = catering === "With Catering" ? 150000 : 100000;
+                else if (city === "Pune") price = catering === "With Catering" ? 120000 : 90000;
+                else if (city === "Delhi") price = catering === "With Catering" ? 140000 : 95000;
+                else if (city === "Ahmedabad") price = catering === "With Catering" ? 130000 : 85000;
+                else if (city === "Matharan") price = catering === "With Catering" ? 125000 : 80000;
+                document.getElementById("ramount").value = price;
+              }
+            </script>
+
+            <button type="submit" class="btn btn-primary mr-2">Submit</button>
+            <button class="btn btn-dark">Cancel</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock body %}

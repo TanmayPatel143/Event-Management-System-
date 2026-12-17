@@ -1,0 +1,93 @@
+{% extends "admin/index2.html" %}
+{% load static %}
+{% block body %}
+
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title"> Birthday Tables </h3>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <Button class="breadcrumb-item"><a href="/addbirthdayevent/">Add New Birthday</a></Button>
+                  <li class="breadcrumb-item active" aria-current="page">Basic tables</li>
+                </ol>
+              </nav>
+            </div>
+
+              <div class="col-lg-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Birthday Data</h4>
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+                            <th> ID </th>
+                            <th> Name </th>
+                            <th> Phone number </th>
+                            <th> Number of Guest </th>
+                            <th> Catering Required </th>
+                            <th> City </th>
+                            <th> Country </th>
+                            <th> Event Name </th>
+                            <th> Status </th>
+                            <th> Action </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {% for birthday in birthday %}
+                          <tr>
+                            <td> {{ forloop.counter }} </td>
+                            <td> {{birthday.bname}} </td>
+                            <td> {{birthday.bphone}} </td>
+                            <td> {{birthday.bguest}} </td>
+                            <td> {{birthday.brequired}} </td>
+                            <td> {{birthday.bcity}} </td>
+                            <td> {{birthday.bcountry}} </td>
+                            <td> {{birthday.beventname}} </td>
+                            <td>
+                            {% if birthday.bstatus == "In process" %}
+                              <span class="badge bg-primary">{{ birthday.bstatus }}</span>
+                            {% elif birthday.bstatus == "process" %}
+                              <span class="badge bg-danger">{{ birthday.bstatus }}</span>
+                            {% else %}
+                              <span class="badge bg-secondary">{{ birthday.bstatus }}</span>
+                            {% endif %}
+                          </td>
+
+                          <td>
+                          <a href="/updatebirthday/{{ birthday.bid }}">
+                            <button type="submit" class="btn btn-danger">Edit</button>
+                          </a>
+                          <a href="{% url 'download_birthday_pdf' birthday.bid %}" class="btn btn-sm btn-primary">Download PDF</a>
+                        </td>
+
+                                                    
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+                       <!-- content-wrapper ends -->
+          <!-- partial:../../partials/_footer.html -->
+          <footer class="footer">
+            <div class="d-sm-flex justify-content-center justify-content-sm-between">
+              <span class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright © bootstrapdash.com 2020</span>
+              <span class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center"> Free <a href="https://www.bootstrapdash.com/bootstrap-admin-template/" target="_blank">Bootstrap admin templates</a> from Bootstrapdash.com</span>
+            </div>
+          </footer>
+          <!-- partial -->
+        </div>
+        </div>
+        <!-- main-panel ends -->
+      </div>
+      <!-- page-body-wrapper ends -->
+    </div>
+    <!-- container-scroller -->
+    <!-- plugins:js -->
+    {% endblock body %}

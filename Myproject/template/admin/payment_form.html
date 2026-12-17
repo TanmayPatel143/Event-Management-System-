@@ -1,0 +1,83 @@
+{% extends "admin/index2.html" %}
+{% load static %}
+{% block body %}
+
+
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title"> Payment Data </h3>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="#">View Payment</a></li>
+                </ol>
+              </nav>
+            </div>
+
+              <div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Add Payment Data</h4>
+                    <p class="card-description"> Basic form elements </p>
+
+                    <form method="POST" action="/create_payment/">
+                      {% csrf_token %}
+                      <div class="form-group">
+                        <label for="nameSelect">Select Customer Name</label>
+                        <select name="name" id="nameSelect" class="form-control" required>
+                        <option value="">-- Select Name --</option>
+                        {% for person in all_names %}
+                            <option value="{{ person.name }}">{{ person.name }} ({{ person.type }})</option>
+                        {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Event Type</label>
+                        <input type="text" name="event_type" id="event_type" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Event Name</label>
+                        <input type="text" name="event_name" id="event_name" class="form-control" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Final Amount</label>
+                        <input type="number" name="famount" id="famount" class="form-control" readonly>
+                    </div>
+
+                    <!-- Received amount input -->
+                    <div class="form-group">
+                        <label>Received Amount</label>
+                        <input type="number" name="received_amount" class="form-control" required>
+                    </div>
+
+                    <script>
+                    document.getElementById('nameSelect').addEventListener('change', function() {
+                        const name = this.value;
+                        fetch(`/get_event_info/?name=${name}`)
+                        .then(res => res.json())
+                        .then(data => {
+                            document.getElementById('event_type').value = data.event_type;
+                            document.getElementById('event_name').value = data.event_name;
+                            document.getElementById('famount').value = data.famount;
+                        });
+                    });
+                    </script>
+
+
+                      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                      <button class="btn btn-dark">Cancel</button>
+                    </form>
+
+                    {% if messages %}
+                    {% for message in messages %}
+                        <p style="color: green;">{{ message }}</p>
+                    {% endfor %}
+                    {% endif %}
+
+                  </div>
+                </div>
+              </div>
+                  {% endblock body %}

@@ -1,0 +1,47 @@
+{% extends "admin/index2.html" %}
+{% load static %}
+{% block body %}
+
+
+        <!-- partial -->
+        <div class="main-panel">
+          <div class="content-wrapper">
+            <div class="page-header">
+              <h3 class="page-title"> Profile Data </h3>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                </ol>
+              </nav>
+            </div>
+
+              <div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Change Profile Data</h4>
+                    <br>
+                    {% if error %}
+                    <p style="color: red;">{{ error }}</p>
+                    {% elif success %}
+                    <p style="color: green;">{{ success }}</p>
+                    {% endif %}
+
+                    <form method="POST">
+                    {% csrf_token %}
+
+                    <p><strong>Name:</strong> {{ user.uname }}</p>
+                    <p><strong>Role:</strong> {{ user.urole }}</p>
+
+                    <label>Old Password:</label><br>
+                    <input type="password" name="old_password" required><br><br>
+
+                    <label>New Password:</label><br>
+                    <input type="password" name="new_password" required><br><br>
+
+                    <label>Email:</label><br>
+                    <input type="email" name="uemail" value="{{ user.uemail }}" required><br><br>
+
+                    <button type="submit">Update Profile</button>
+                    </form>
+
+                    
+            {% endblock body %}
